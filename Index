@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Click Photography</title>
+<style>
+  /* Basic Reset */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #84a9ac;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background-color: #dde6e8;
+    padding: 20px;
+    text-align: center;
+    color: #617a55;
+    font-weight: bold;
+    font-size: 2.8em;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  /* Logo style similar to your image */
+  .logo {
+    max-width: 180px;
+    margin: 20px auto;
+    position: relative;
+  }
+  .logo .camera {
+    width: 180px;
+    height: 130px;
+    background-color: #222;
+    border-radius: 20px;
+    position: relative;
+    margin: 0 auto 20px auto;
+  }
+  .logo .red-btn-left,
+  .logo .red-btn-right {
+    background-color: red;
+    width: 35px;
+    height: 15px;
+    border-radius: 6px;
+    position: absolute;
+    top: 15px;
+  }
+  .logo .red-btn-left {
+    left: 15px;
+  }
+  .logo .red-btn-right {
+    right: 15px;
+  }
+  .logo .lens {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle at center, #ddd 55%, #111 70%);
+    border-radius: 50%;
+    border: 8px solid #84a9ac;
+    position: absolute;
+    top: 15px;
+    left: 40px;
+    box-shadow: inset 0 0 12px #555;
+  }
+  .logo .aperture {
+    width: 50px;
+    height: 50px;
+    background-color: #bbb;
+    clip-path: polygon(
+      50% 0%, 61% 18%, 80% 18%, 65% 35%, 70% 55%, 50% 45%,
+      30% 55%, 35% 35%, 20% 18%, 39% 18%
+    );
+    border-radius: 50%;
+    position: absolute;
+    top: 25px;
+    left: 55px;
+  }
+
+  main {
+    flex: 1;
+    max-width: 960px;
+    margin: 20px auto 40px auto;
+    padding: 0 15px;
+  }
+
+  h2 {
+    color: #46664e;
+    margin-bottom: 15px;
+  }
+
+  section {
+    margin-bottom: 40px;
+    background-color: #dde6e8;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  /* About Section */
+  #about p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #3f4a42;
+  }
+
+  /* Gallery */
+  #gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+  }
+  #gallery img {
+    width: 200px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Upload Section */
+  #uploadSection {
+    text-align: center;
+  }
+
+  #uploadInput {
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #617a55;
+    background-color: #617a55;
+    color: white;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+  }
+  #uploadInput:hover {
+    background-color: #516243;
+  }
+
+  /* Contact form */
+  form {
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  form input, form textarea {
+    padding: 10px;
+    font-size: 1em;
+    border-radius: 8px;
+    border: 1.5px solid #617a55;
+    resize: none;
+  }
+  form button {
+    padding: 12px;
+    font-size: 1.2em;
+    background-color: #617a55;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  form button:hover {
+    background-color: #516243;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    background-color: #dde6e8;
+    padding: 15px 10px;
+    font-size: 0.9em;
+    color: #617a55;
+    box-shadow: 0 -3px 6px rgba(0,0,0,0.1);
+  }
+
+  /* Responsive */
+  @media (max-width: 650px) {
+    #gallery img {
+      width: 100%;
+      height: auto;
+    }
+    form {
+      width: 90%;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<header>Click Photography</header>
+
+<div class="logo">
+  <div class="camera">
+    <div class="red-btn-left"></div>
+    <div class="red-btn-right"></div>
+    <div class="lens">
+      <div class="aperture"></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="about">
+    <h2>About Click Photography</h2>
+    <p>
+      Welcome to Click Photography — your perfect platform to capture and showcase beautiful moments. We specialize in making photo sharing easy and fun. Upload your favorite pictures, explore our gallery, and get inspired!
+    </p>
+  </section>
+
+  <section id="gallerySection">
+    <h2>Photo Gallery</h2>
+    <div id="gallery">
+      <!-- Photos will appear here -->
+    </div>
+  </section>
+
+  <section id="uploadSection">
+    <h2>Upload Your Photos</h2>
+    <input type="file" id="uploadInput" accept="image/*" multiple />
+  </section>
+
+  <section id="contactSection">
+    <h2>Contact Us</h2>
+    <form id="contactForm" action="#" method="POST">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  &copy; 2024 Click Photography | All rights reserved
+</footer>
+
+<script>
+  // Photo upload gallery display
+  const uploadInput = document.getElementById('uploadInput');
+  const gallery = document.getElementById('gallery');
+
+  uploadInput.addEventListener('change', (event) => {
+    const files = event.target.files;
+    for(let file of files) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        gallery.appendChild(img);
+      }
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Contact form submission (for demonstration only)
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you for contacting Click Photography, ' + document.getElementById('name').value + '! We will get back to you soon.');
+    contactForm.reset();
+  });
+</script>
+
+</body>
+</html>
